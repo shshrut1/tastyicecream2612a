@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasty Ice-Cream, Bopal, Ahmedabad</title>
+<meta name="claude:search" content="A one-page website for Tasty Ice-Cream, an ice-cream shop in Bopal, Ahmedabad. Shows flavours, opening hours with a live open or closed status, the address with a map link, and call, WhatsApp and email links. Bright pink design with a drawn ice-cream cone.">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#3a1530;--pink:#ffc2d4;--berry:#c2185b;--mango:#ffb627;--pista:#cfe8a9;--on:#3a1530;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22101d;--ink:#ffeaf1;--pink:#5a2244;--berry:#ff7fab;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#22101d;--ink:#ffeaf1;--pink:#5a2244;--berry:#ff7fab;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,.logo{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding-top:1rem;padding-bottom:1rem}
+.logo{font-size:1.4rem;color:var(--berry)}
+nav a{margin-left:1rem}
+.hero{background:var(--pink)}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;padding-top:3rem;padding-bottom:3rem}
+.hero .text{flex:1 1 18rem}
+h1{font-size:clamp(2.8rem,10vw,5.5rem);margin:0 0 1rem}
+h2{font-size:2.2rem;margin:0 0 1.25rem;color:var(--berry)}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:.75rem 1.4rem;border-radius:3rem;text-decoration:none;font-weight:700;margin:.25rem .5rem .25rem 0}
+#status{font-weight:700}
+.cone{width:11rem;margin:auto;display:flex;flex-direction:column;align-items:center}
+.scoop{width:9rem;height:6.5rem;border-radius:50% 50% 42% 42%;background:var(--mango);margin-bottom:-1.8rem;position:relative}
+.scoop:nth-child(1){background:#e8457e;width:7.5rem;z-index:3}
+.scoop:nth-child(2){background:#b9dc82;width:8.5rem;z-index:2}
+.scoop:nth-child(3){z-index:1}
+.waffle{width:8.5rem;height:11rem;clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-linear-gradient(45deg,transparent 0 14px,#a8621f 14px 17px),repeating-linear-gradient(-45deg,transparent 0 14px,#a8621f 14px 17px),#e3a04f;margin-top:.8rem}
+section{padding-top:3.5rem;padding-bottom:1rem}
+.flavours{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1.5rem;text-align:center;font-weight:700}
+.flavours i{display:block;width:6rem;height:5.5rem;margin:0 auto .5rem;border-radius:50% 50% 40% 40%;background:var(--c)}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem}
+.visit div{padding:1.5rem;border-radius:1.5rem;background:var(--pista);color:var(--on)}
+.visit div+div{background:var(--mango)}
+.visit h3{margin:0 0 .5rem}
+address{font-style:normal}
+#enq{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;padding:1.5rem;border-radius:1.5rem;background:var(--pink)}
+#enq label{display:flex;flex-direction:column;font-weight:700;gap:.3rem}
+#enq input,#enq select{font:inherit;padding:.65rem .8rem;border-radius:.75rem;border:2px solid transparent;background:var(--bg);color:var(--ink)}
+#enq input:focus,#enq select:focus{outline:none;border-color:var(--berry)}
+#enq .actions{grid-column:1/-1}
+#enq button{font:inherit;font-weight:700;border:0;cursor:pointer}
+#enq .wa{background:#1fa855;color:#fff}
+.note{grid-column:1/-1;margin:0;font-size:.9rem}
+footer{text-align:center;padding:2.5rem 1rem 1.5rem}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav class="wrap"><span class="logo">Tasty Ice-Cream</span><span><a href="#flavours">Flavours</a><a href="#enquiry">Enquiry</a><a href="#visit">Visit us</a></span></nav>
+<div class="wrap">
+<div class="text">
+<h1>Tasty Ice-Cream</h1>
+<p>Your evening scoop in Bopal. Open Monday to Saturday, 5 pm to 10 pm.</p>
+<p id="status" aria-live="polite"></p>
+<a class="btn" href="tel:+918320350360">Call the shop</a>
+<a class="btn" href="https://wa.me/918320350360" target="_blank" rel="noopener">WhatsApp us</a>
+</div>
+<div class="cone" aria-hidden="true"><div class="scoop"></div><div class="scoop"></div><div class="scoop"></div><div class="waffle"></div></div>
+</div>
+</header>
+<main class="wrap">
+<section id="flavours">
+<h2>Our flavours</h2>
+<div class="flavours">
+<div><i style="--c:#f7e3a1"></i>Vanilla<br>₹40</div>
+<div><i style="--c:#6b3a2a"></i>Chocolate<br>₹60</div>
+<div><i style="--c:#ffb627"></i>Mango<br>₹50</div>
+<div><i style="--c:#d9a86c"></i>Butterscotch<br>₹70</div>
+<div><i style="--c:#a9cf6e"></i>Kesar pista<br>₹65</div>
+</div>
+</section>
+<section id="enquiry">
+<h2>Send an enquiry</h2>
+<form id="enq" onsubmit="return false">
+<label>Customer name<input name="name" required autocomplete="name"></label>
+<label>Item name<select name="item" required><option value="">Choose a flavour</option><option>Vanilla (₹40)</option><option>Mango (₹50)</option><option>Chocolate (₹60)</option><option>Kesar pista (₹65)</option><option>Butterscotch (₹70)</option></select></label>
+<label>Quantity<input name="qty" type="number" min="1" value="1" required></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Mobile number<input name="mobile" type="tel" required pattern="[0-9+ ]{10,14}" autocomplete="tel"></label>
+<div class="actions"><button type="button" class="btn wa" id="sendWa">Send on WhatsApp</button><button type="button" class="btn" id="sendMail">Send by email</button></div>
+<p class="note">Your enquiry opens ready to send in WhatsApp or your email app. Press send there to reach us.</p>
+</form>
+</section>
+<section id="visit">
+<h2>Visit us</h2>
+<div class="visit">
+<div><h3>Address</h3><address>4 Krishna Complex,<br>Nr. Arohi Villa,<br>Bopal, Ahmedabad 380058</address>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Krishna+Complex+near+Arohi+Villa+Bopal+Ahmedabad+380058" target="_blank" rel="noopener">Get directions</a></p></div>
+<div><h3>Opening hours</h3><p>Monday to Saturday: 5 pm to 10 pm<br>Sunday: closed</p>
+<h3>Contact</h3><p><a href="tel:+918320350360">+91 83203 50360</a><br><a href="mailto:sushrutpatch@gmail.com">sushrutpatch@gmail.com</a></p></div>
+</div>
+</section>
+</main>
+<footer>© 2026 Tasty Ice-Cream, Bopal</footer>
+<script>
+function update(){
+  var d=new Date(Date.now()+330*60000),day=d.getUTCDay(),h=d.getUTCHours();
+  var open=day!==0&&h>=17&&h<22;
+  var next=day!==0&&h<17?"today at 5 pm":(day===6||day===0?"Monday at 5 pm":"tomorrow at 5 pm");
+  document.getElementById("status").textContent=open?"Open now, until 10 pm":"Closed now. Opens "+next+".";
+}
+update();setInterval(update,60000);
+function enquiry(){
+  var f=document.getElementById("enq");
+  if(!f.reportValidity())return null;
+  var v=new FormData(f);
+  return "New enquiry for Tasty Ice-Cream\nName: "+v.get("name")+"\nItem: "+v.get("item")+"\nQuantity: "+v.get("qty")+"\nEmail: "+v.get("email")+"\nMobile: "+v.get("mobile");
+}
+document.getElementById("sendWa").onclick=function(){
+  var t=enquiry();if(!t)return;
+  window.open("https://wa.me/918320350360?text="+encodeURIComponent(t),"_blank");
+};
+document.getElementById("sendMail").onclick=function(){
+  var t=enquiry();if(!t)return;
+  window.open("mailto:sushrutpatch@gmail.com?subject="+encodeURIComponent("Ice-cream enquiry")+"&body="+encodeURIComponent(t),"_blank");
+};
+</script>
+</body>
+</html>
